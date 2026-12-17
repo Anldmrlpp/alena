@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aşkım, sana bir şey var</title>
+<meta name="claude:search" content="A playful romantic web page for a partner, built for phones. The visitor taps an envelope, sees a love message, taps a heart to reveal reasons, answers a question where the No button runs away, and opens a gift box at the end. Pink and deep red, hand-lettered headings, floating hearts; like an interactive love letter or valentine game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffe3ea;--deep:#8c1239;--love:#e8264f;--soft:#fff5f8;--ink:#3b0a1c}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(circle at 50% 30%,#fff 0%,var(--bg) 55%,#ffb8c9 100%);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;user-select:none}
+h1,h2{font-family:Caveat,cursive;font-weight:700;line-height:1.05;margin:0;color:var(--deep)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.st{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;opacity:0;pointer-events:none;transition:opacity .6s}
+.st.on{opacity:1;pointer-events:auto}
+.st h1{font-size:clamp(46px,13vw,80px)}
+.st h2{font-size:clamp(34px,9vw,52px)}
+.hint{color:var(--deep);opacity:.8;font-weight:800;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+button{font:800 18px Nunito,sans-serif;min-height:52px;padding:12px 28px;border:0;border-radius:999px;background:var(--love);color:#fff;box-shadow:0 8px 22px #e8264f55;cursor:pointer}
+button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.env{width:min(260px,70vw);aspect-ratio:3/2;position:relative;cursor:pointer;animation:wob 2.4s ease-in-out infinite;border:0;background:none;padding:0;box-shadow:none}
+@keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.04)}}
+.env svg{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 20px #8c123944)}
+.heart{width:min(200px,52vw);aspect-ratio:1;border:0;background:none;padding:0;box-shadow:none;cursor:pointer;transition:transform .15s}
+.heart:active{transform:scale(.9)}
+.heart svg{width:100%;height:100%;filter:drop-shadow(0 12px 18px #e8264f66)}
+.reason{min-height:3.2em;font-size:20px;font-weight:800;color:var(--deep);max-width:340px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#f7a8b8}.dots i.f{background:var(--love)}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;position:relative;width:100%;min-height:70px}
+#no{background:#fff;color:var(--deep);box-shadow:0 6px 16px #8c123922;transition:left .25s,top .25s}
+#no.run{position:fixed}
+.box{font-size:110px;line-height:1;border:0;background:none;padding:0;box-shadow:none;cursor:pointer;animation:wob 1.4s ease-in-out infinite}
+.card{background:var(--soft);border-radius:22px;padding:24px 22px;max-width:380px;box-shadow:0 18px 40px #8c123930}
+.card p{margin:10px 0 0}
+.sig{font-family:Caveat,cursive;font-size:30px;color:var(--love);margin-top:12px}
+.h{position:fixed;bottom:-50px;pointer-events:none;color:var(--love);animation:up linear forwards;z-index:9}
+@keyframes up{to{transform:translateY(-120vh) rotate(30deg);opacity:0}}
+.bgh{position:fixed;color:#f7a8b8;pointer-events:none;animation:float 6s ease-in-out infinite;z-index:-1}
+@keyframes float{50%{transform:translateY(-18px)}}
+</style>
+
+<!-- 1. Zarf -->
+<section class="st on" id="s1">
+  <h2>Aşkım, sana bir şey var 💌</h2>
+  <button class="env" id="env" aria-label="Zarfı aç">
+    <svg viewBox="0 0 300 200"><rect x="5" y="5" width="290" height="190" rx="14" fill="#fff"/><path d="M5 19 150 120 295 19" fill="none" stroke="#f3b6c4" stroke-width="6"/><path d="M5 195 120 100M295 195 180 100" stroke="#f3b6c4" stroke-width="5"/><path d="M150 140c-22-18-38-30-38-46 0-11 9-19 19-19 8 0 15 5 19 11 4-6 11-11 19-11 10 0 19 8 19 19 0 16-16 28-38 46z" fill="#e8264f"/></svg>
+  </button>
+  <div class="hint">zarfa dokun 👆</div>
+</section>
+
+<!-- 2. Mesaj -->
+<section class="st" id="s2">
+  <h1>Seni seviyorum aşkım ❤</h1>
+  <p style="max-width:320px;margin:0">Ama bu daha başlangıç... sana küçük bir oyun hazırladım.</p>
+  <button id="b2">Hadi başlayalım</button>
+</section>
+
+<!-- 3. Kalp -->
+<section class="st" id="s3">
+  <h2>Kalbe dokun, neden sevdiğimi göreceksin</h2>
+  <button class="heart" id="heart" aria-label="Kalbe dokun">
+    <svg viewBox="0 0 100 92"><path d="M50 90C20 66 2 50 2 28 2 13 14 2 28 2c9 0 17 5 22 12C55 7 63 2 72 2c14 0 26 11 26 26 0 22-18 38-48 62z" fill="#e8264f"/></svg>
+  </button>
+  <div class="reason" id="reason" aria-live="polite">&nbsp;</div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<!-- 4. Soru -->
+<section class="st" id="s4">
+  <h2>Bir sorum var...</h2>
+  <p style="font-size:22px;font-weight:800;margin:0;max-width:320px">Benimle hep böyle kalır mısın?</p>
+  <div class="row"><button id="yes">Evet 💖</button><button id="no">Hayır</button></div>
+  <div class="hint" id="nohint" style="visibility:hidden">"Hayır"a basamazsın, denedim 😏</div>
+</section>
+
+<!-- 5. Hediye -->
+<section class="st" id="s5">
+  <h2>Biliyordum! 🥰</h2>
+  <p style="margin:0">Son bir sürprizim var.</p>
+  <button class="box" id="box" aria-label="Hediyeyi aç">🎁</button>
+  <div class="hint">kutuya dokun</div>
+</section>
+
+<!-- 6. Mektup -->
+<section class="st" id="s6">
+  <div class="card">
+    <h2>Sevgili Alena,</h2>
+    <p>Bu sayfanın her satırını senin için kendim kodladım. Her gün aynı şeyi söylesem de sıkılmam: hayatımdaki en güzel şey sensin.</p>
+    <p>Seni çok seviyorum. ❤</p>
+    <div class="sig">— Anıl</div>
+  </div>
+  <button id="again" style="background:#fff;color:var(--deep)">↻ Baştan izle</button>
+</section>
+
+<script>
+{
+// Kalbe her dokunuşta çıkacak sebepler — istediğin gibi değiştir
+const REASONS=["Gülüşün 😊","Bana bakışın 👀","Kahkahan 😂","Sesini duyunca geçen yorgunluğum","Saçma esprilerime gülmen","Yanımdayken her şeyin kolay gelmesi","Sadece sen olduğun için ❤"];
+const $=id=>document.getElementById(id);
+const show=n=>{document.querySelectorAll('.st').forEach(s=>s.classList.remove('on'));$('s'+n).classList.add('on')};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function burst(n=30){
+  if(reduce)return;
+  for(let i=0;i<n;i++){
+    const h=document.createElement('span');h.className='h';h.textContent=['❤','💕','💖','💗'][i%4];
+    h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*28)+'px';
+    h.style.animationDuration=(3+Math.random()*3)+'s';h.style.animationDelay=(Math.random()*1.2)+'s';
+    document.body.appendChild(h);setTimeout(()=>h.remove(),7000);
+  }
+}
+// arka planda süzülen kalpler
+for(let i=0;i<10;i++){const b=document.createElement('span');b.className='bgh';b.textContent='♥';b.style.left=Math.random()*95+'vw';b.style.top=Math.random()*95+'vh';b.style.fontSize=(14+Math.random()*22)+'px';b.style.animationDelay=(Math.random()*6)+'s';document.body.appendChild(b)}
+
+// dots
+let k=0;
+const drawDots=()=>{$('dots').innerHTML=REASONS.map((_,i)=>`<i class="${i<k?'f':''}"></i>`).join('')};
+drawDots();
+
+$('env').addEventListener('click',()=>{burst(40);navigator.vibrate?.(60);show(2)});
+$('b2').addEventListener('click',()=>show(3));
+$('heart').addEventListener('click',()=>{
+  if(k<REASONS.length){$('reason').textContent=REASONS[k];k++;drawDots();burst(8);navigator.vibrate?.(25)}
+  else show(4);
+  $('heart').style.transform=`scale(${1+k*0.05})`;
+  if(k===REASONS.length)setTimeout(()=>{$('reason').textContent='Bir kez daha dokun 👉'},1400);
+});
+
+// Kaçan "Hayır" butonu
+const no=$('no');
+function flee(e){
+  e.preventDefault();
+  no.classList.add('run');
+  const w=no.offsetWidth,h=no.offsetHeight;
+  no.style.left=Math.random()*(innerWidth-w-20)+10+'px';
+  no.style.top=Math.random()*(innerHeight-h-20)+10+'px';
+  $('nohint').style.visibility='visible';
+}
+['pointerenter','pointerdown','touchstart','click'].forEach(ev=>no.addEventListener(ev,flee,{passive:false}));
+$('yes').addEventListener('click',()=>{burst(50);navigator.vibrate?.([60,40,60]);show(5)});
+
+$('box').addEventListener('click',()=>{burst(60);show(6)});
+$('again').addEventListener('click',()=>{k=0;drawDots();$('reason').innerHTML='&nbsp;';$('heart').style.transform='';no.classList.remove('run');no.style.left=no.style.top='';$('nohint').style.visibility='hidden';show(1)});
+}
+</script>
+</body>
+</html>
